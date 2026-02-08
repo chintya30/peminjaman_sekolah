@@ -1,0 +1,46 @@
+-- 1. Membuat Database
+CREATE DATABASE IF NOT EXISTS peminjaman_sekolah;
+USE peminjaman_sekolah;
+
+-- 2. Tabel Alat (Sesuai image_c2549f.jpg & image_c254dd.jpg)
+CREATE TABLE IF NOT EXISTS alat (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama_alat VARCHAR(100) NOT NULL,
+    gambar_alat VARCHAR(255) DEFAULT NULL,
+    kode_aset VARCHAR(20) DEFAULT NULL, -- Kolom tambahan sesuai SS kamu
+    status ENUM('ready', 'dipinjam', 'rusak', 'dijual', 'diservis') DEFAULT 'ready' -- Pilihan ENUM lebih lengkap
+);
+
+-- 3. Tabel Users (Sesuai image_c25861.jpg & image_c25823.jpg)
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL,
+    password VARCHAR(50) NOT NULL, -- Di SS kamu panjangnya varchar(50)
+    role ENUM('admin', 'customer', 'peminjam') NOT NULL
+);
+
+-- 4. Tabel Transaksi (Sesuai image_c25519.jpg)
+CREATE TABLE IF NOT EXISTS transaksi (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT DEFAULT NULL,
+    alat_id INT DEFAULT NULL,
+    tgl_pinjam DATETIME DEFAULT CURRENT_TIMESTAMP,
+    tgl_kembali DATETIME DEFAULT NULL,
+    status_transaksi ENUM('aktif', 'selesai', 'pending', 'dikembalikan') DEFAULT 'aktif' -- Default 'aktif' sesuai SS
+);
+
+-- 5. Data Sampel Users (Sesuai isi tabel di image_c25823.jpg)
+INSERT INTO users (username, password, role) VALUES 
+('pak_admin', 'admin123', 'admin'),
+('siswa_tamu', 'tamu123', 'customer'),
+('osis_pinjam', 'osis123', 'peminjam'),
+('peminjam1', 'osis123', 'peminjam'),
+('tamu', 'tamu123', 'customer');
+
+-- 6. Data Sampel Alat (Sesuai isi tabel di image_c254dd.jpg)
+INSERT INTO alat (id, nama_alat, gambar_alat, status) VALUES 
+(12, 'Kabel HDMI', 'uploads/69882d16271be_hdmi.png', 'ready'),
+(13, 'Speaker Portable', 'uploads/69882e1c15b3b_portable.jpg', 'ready'),
+(15, 'Smart TV', 'uploads/69882ede8f25c_smart tv.jpeg', 'ready'),
+(16, 'Proyektor', 'uploads/69882f2f96e1f_proyekktor.jpeg', 'ready'),
+(17, 'Kabel Roll 10 Meter', 'uploads/6988307147097_kabellll.jpeg', 'ready');
